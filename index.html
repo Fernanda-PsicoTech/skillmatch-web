@@ -1,125 +1,108 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-    content="width=device-width, initial-scale=1.0"
-    >
-    <meta
-    name="description"
-    content="Descubra sua compatibilidade com vagas Front-End Júnior através do SkillMatch."
->
-    <title>
-        SkillMatch Web | Compatibilidade com Vagas Front-End
-    </title>
-    <link
-    rel="stylesheet"
-    href="./assets/styles/index.style.css"
->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMatch Web | Compatibilidade com vagas de Front-End Júnior</title>
+  <meta name="description" content="Preencha seu perfil, descubra sua compatibilidade com vagas de front-end júnior e receba uma recomendação de estudo personalizada.">
+  <link rel="icon" href="./assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles/index.style.css">
+  <script>
+    if (localStorage.getItem("skillmatch:tema") === "escuro") document.documentElement.classList.add("tema-escuro");
+  </script>
+  <script type="module" src="./assets/scripts/main.js"></script>
 </head>
 <body>
-<header>
-    <img
-        src="./assets/img/logo.svg"
-        alt="Logo SkillMatch"
-    >
-    <h1>
-        SkillMatch Web
-    </h1>
-</header>
-<main>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <section id="perfil">
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+      <a href="#" class="marca">
+        <img src="./assets/img/logo.svg" alt="SkillMatch - página inicial" class="marca__logo" width="40" height="40">
+        <span class="marca__nome">SkillMatch</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <ul class="menu">
+          <li><a href="#perfil">Perfil</a></li>
+          <li><a href="#resultados">Vagas</a></li>
+          <li><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false">🌙 Tema escuro</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-        <h2>
-            Perfil do Candidato
-        </h2>
-
-        <form id="form-candidato">
-
-            <div>
-                <label for="nome">Nome</label>
-
-                <input
-                    type="text"
-                    id="nome"
-                    name="nome"
-                >
-            </div>
-
-            <div>
-                <label for="area">
-                    Área de Interesse
-                </label>
-
-                <input
-                    type="text"
-                    id="area"
-                    name="area"
-                >
-            </div>
-
-            <div>
-                <label for="habilidades">
-                    Habilidades
-                </label>
-
-                <input
-                    type="text"
-                    id="habilidades"
-                    name="habilidades"
-                    placeholder="HTML, CSS, JavaScript"
-                >
-            </div>
-
-            <div>
-                <label for="experiencia">
-                    Experiência (anos)
-                </label>
-
-                <input
-                    type="number"
-                    id="experiencia"
-                    name="experiencia"
-                >
-            </div>
-
-            <button type="submit">
-                Analisar Perfil
-            </button>
-
-        </form>
-
-        <div id="mensagem-erro"></div>
-
+  <main id="conteudo" class="container">
+    <section class="intro" aria-labelledby="titulo-principal">
+      <h1 id="titulo-principal">Descubra as vagas de front-end que combinam com você</h1>
+      <p>Informe suas habilidades e o SkillMatch calcula sua compatibilidade com cada vaga, destaca a melhor e sugere o que estudar a seguir.</p>
     </section>
 
-    <section id="resultado">
-
-        <h2>
-            Resultado da Análise
-        </h2>
-
-        <div id="melhor-vaga"></div>
-
-        <div id="recomendacao"></div>
-
-        <div id="cards-vagas"></div>
-
+    <section id="perfil" class="painel" aria-labelledby="titulo-perfil">
+      <h2 id="titulo-perfil">Seu perfil</h2>
+      <form id="form-perfil" class="formulario" novalidate>
+        <div class="campo">
+          <label for="nome">Nome <span aria-hidden="true">*</span></label>
+          <input type="text" id="nome" name="nome" autocomplete="name" required aria-describedby="erro-nome">
+          <p class="erro" id="erro-nome" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label for="area">Área de interesse <span aria-hidden="true">*</span></label>
+          <select id="area" name="area" required aria-describedby="erro-area">
+            <option value="">Selecione…</option>
+            <option value="Front-End">Front-End</option>
+            <option value="Full-Stack">Full-Stack</option>
+            <option value="UI/UX">UI/UX</option>
+          </select>
+          <p class="erro" id="erro-area" aria-live="polite"></p>
+        </div>
+        <div class="campo campo--largo">
+          <label for="habilidades">Habilidades (separadas por vírgula) <span aria-hidden="true">*</span></label>
+          <input type="text" id="habilidades" name="habilidades" placeholder="Ex.: HTML, CSS, JavaScript, Git" required aria-describedby="dica-habilidades erro-habilidades">
+          <p class="dica" id="dica-habilidades">Informe pelo menos 2 habilidades.</p>
+          <p class="erro" id="erro-habilidades" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label for="experiencia">Experiência (meses) <span aria-hidden="true">*</span></label>
+          <input type="number" id="experiencia" name="experiencia" min="0" max="600" step="1" required aria-describedby="erro-experiencia">
+          <p class="erro" id="erro-experiencia" aria-live="polite"></p>
+        </div>
+        <div class="acoes">
+          <button type="submit" class="botao">Analisar compatibilidade</button>
+          <button type="button" id="botao-limpar" class="botao botao--secundario">Limpar perfil</button>
+        </div>
+      </form>
+      <div id="cartao-perfil" class="cartao-perfil" hidden></div>
     </section>
 
-</main>
-<footer>
+    <section id="resultados" class="painel" aria-labelledby="titulo-resultados">
+      <div class="resultados__topo">
+        <h2 id="titulo-resultados">Vagas analisadas</h2>
+        <div class="filtros">
+          <label for="filtro-modalidade">Modalidade</label>
+          <select id="filtro-modalidade">
+            <option value="todas">Todas</option>
+            <option value="Remoto">Remoto</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Presencial">Presencial</option>
+          </select>
+          <label for="ordenacao">Ordenar por</label>
+          <select id="ordenacao">
+            <option value="compatibilidade">Compatibilidade</option>
+            <option value="salario">Salário</option>
+          </select>
+        </div>
+      </div>
+      <p id="contador" class="contador" aria-live="polite"></p>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="destaque" class="destaque" hidden></div>
+      <div id="lista-vagas" class="lista-vagas"></div>
+    </section>
+  </main>
 
-    <p>
-        Projeto Avaliativo Módulo 01
-    </p>
-
-</footer>
-
-<script
-    type="module"
-    src="./assets/scripts/main.js">
-</script>
+  <footer class="rodape">
+    <div class="container">
+      <p>SkillMatch Web · Projeto Avaliativo Módulo 01 · SCTEC Carreira Tech</p>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,457 @@
+/* =========================================================
+   SkillMatch Web — Estilos Mobile-First com Flexbox
+   Critérios: Variáveis CSS, Flexbox (sem Grid), Acessibilidade
+   ========================================================= */
+
+:root {
+  --cor-fundo: #f8fafc;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #64748b;
+  --cor-borda: #e2e8f0;
+  
+  --cor-primaria: #0f766e;
+  --cor-primaria-hover: #115e59;
+  --cor-primaria-foco: rgba(15, 118, 110, 0.25);
+
+  --cor-alta: #16a34a;
+  --cor-alta-fundo: #dcfce7;
+  --cor-media: #ca8a04;
+  --cor-media-fundo: #fef9c3;
+  --cor-baixa: #dc2626;
+  --cor-baixa-fundo: #fee2e2;
+
+  --raio: 12px;
+  --transicao: 0.2s ease-in-out;
+  --sombra: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+.tema-escuro {
+  --cor-fundo: #0f172a;
+  --cor-superficie: #1e293b;
+  --cor-texto: #f1f5f9;
+  --cor-texto-suave: #94a3b8;
+  --cor-borda: #334155;
+  --cor-primaria: #14b8a6;
+  --cor-primaria-hover: #2dd4bf;
+  --sombra: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+/* Reset básico e tipografia fluida */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  transition: background-color var(--transicao), color var(--transicao);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Acessibilidade: link de pular para o conteúdo */
+.pular-link {
+  position: absolute;
+  top: -999px;
+  left: 1rem;
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: var(--raio);
+  text-decoration: none;
+  font-weight: bold;
+  z-index: 1000;
+}
+.pular-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Cabeçalho com Flexbox */
+.cabecalho {
+  background-color: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  padding: 1rem 0;
+}
+
+.cabecalho__interno {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--cor-texto);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--cor-texto-suave);
+  font-weight: 500;
+  transition: color var(--transicao);
+}
+.menu a:hover {
+  color: var(--cor-primaria);
+}
+
+.botao-tema {
+  background: transparent;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--raio);
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all var(--transicao);
+}
+.botao-tema:hover {
+  background-color: var(--cor-borda);
+}
+
+/* Introdução */
+main {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.intro {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.intro h1 {
+  font-size: 1.75rem;
+  color: var(--cor-primaria);
+  margin-bottom: 0.5rem;
+}
+
+.intro p {
+  color: var(--cor-texto-suave);
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Painéis */
+.painel {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--sombra);
+}
+
+.painel h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Formulário com Flexbox */
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 100%;
+}
+
+@media (min-width: 640px) {
+  .campo {
+    flex: 1 1 calc(50% - 1.25rem);
+  }
+  .campo--largo {
+    flex: 1 1 100%;
+  }
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.filtros select {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+  transition: border-color var(--transicao);
+}
+
+.campo input:focus,
+.campo select:focus,
+.filtros select:focus {
+  border-color: var(--cor-primaria);
+}
+
+.campo input.invalido,
+.campo select.invalido {
+  border-color: var(--cor-baixa);
+}
+
+.erro {
+  color: var(--cor-baixa);
+  font-size: 0.8rem;
+  min-height: 1.2rem;
+}
+
+.dica {
+  color: var(--cor-texto-suave);
+  font-size: 0.8rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.botao {
+  background-color: var(--cor-primaria);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--raio);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicao);
+}
+.botao:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+.botao--secundario {
+  background-color: transparent;
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+}
+.botao--secundario:hover {
+  background-color: var(--cor-borda);
+}
+
+/* Cartão Perfil Salvo */
+.cartao-perfil {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: var(--cor-fundo);
+  border-radius: var(--raio);
+  border: 1px solid var(--cor-borda);
+}
+
+/* Filtros */
+.resultados__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* Destaque / Melhor vaga */
+.destaque {
+  background-color: var(--cor-alta-fundo);
+  border-left: 5px solid var(--cor-alta);
+  color: #14532d;
+  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+.destaque h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Lista de Cards com Flexbox */
+.lista-vagas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.card {
+  flex: 1 1 100%;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao);
+}
+
+@media (min-width: 768px) {
+  .card {
+    flex: 1 1 calc(50% - 1.25rem);
+  }
+}
+
+.card--melhor {
+  border: 2px solid var(--cor-alta);
+}
+
+.card__empresa {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.card__cargo {
+  font-size: 1.15rem;
+  color: var(--cor-texto);
+}
+
+.card__meta {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.card__placar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.card__percentual {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.selo {
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.selo--alta { background-color: var(--cor-alta-fundo); color: var(--cor-alta); }
+.selo--media { background-color: var(--cor-media-fundo); color: var(--cor-media); }
+.selo--baixa { background-color: var(--cor-baixa-fundo); color: var(--cor-baixa); }
+
+/* Barra de progresso */
+.barra {
+  background-color: var(--cor-borda);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.barra span {
+  display: block;
+  height: 100%;
+  background-color: var(--cor-primaria);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Tags de Habilidades com Flexbox */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.tag {
+  background-color: var(--cor-borda);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.tag--ok {
+  background-color: var(--cor-alta-fundo);
+  color: var(--cor-alta);
+  font-weight: 600;
+}
+
+.tag--falta {
+  background-color: var(--cor-baixa-fundo);
+  color: var(--cor-baixa);
+  font-weight: 600;
+}
+
+/* Status e Contador */
+.status {
+  padding: 1rem;
+  border-radius: var(--raio);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.status--carregando { background-color: #e0f2fe; color: #0369a1; }
+.status--erro { background-color: var(--cor-baixa-fundo); color: var(--cor-baixa); }
+.status--vazio { background-color: var(--cor-fundo); color: var(--cor-texto-suave); border: 1px dashed var(--cor-borda); }
+.status--oculto { display: none; }
+
+.contador {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 0.75rem;
+}
+
+/* Rodapé */
+.rodape {
+  background-color: var(--cor-superficie);
+  border-top: 1px solid var(--cor-borda);
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+  margin-top: auto;
+}
