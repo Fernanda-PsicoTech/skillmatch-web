@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "tipo": "frontend",
+    "empresa": "Pixel Labs",
+    "cargo": "Desenvolvedor(a) Front-End Júnior",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git", "React"],
+    "salario": 3800,
+    "modalidade": "Remoto",
+    "stack": "React",
+    "senioridade": "Júnior"
+  },
+  {
+    "id": 2,
+    "tipo": "frontend",
+    "empresa": "Floripa Tech",
+    "cargo": "Estagiário(a) Front-End",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Flexbox"],
+    "salario": 1800,
+    "modalidade": "Híbrido",
+    "stack": "JavaScript puro",
+    "senioridade": "Estágio"
+  },
+  {
+    "id": 3,
+    "tipo": "geral",
+    "empresa": "Banco Litoral",
+    "cargo": "Desenvolvedor(a) Web Júnior",
+    "requisitos": ["HTML", "CSS", "JavaScript", "SQL", "Git", "Acessibilidade"],
+    "salario": 4200,
+    "modalidade": "Presencial"
+  },
+  {
+    "id": 4,
+    "tipo": "frontend",
+    "empresa": "Loja Nativa",
+    "cargo": "Front-End Júnior (E-commerce)",
+    "requisitos": ["HTML", "CSS", "JavaScript", "TypeScript", "Vue"],
+    "salario": 3500,
+    "modalidade": "Remoto",
+    "stack": "Vue",
+    "senioridade": "Júnior"
+  },
+  {
+    "id": 5,
+    "tipo": "geral",
+    "empresa": "Agência Maré",
+    "cargo": "Desenvolvedor(a) UI Júnior",
+    "requisitos": ["HTML", "CSS", "Figma", "Acessibilidade", "SEO"],
+    "salario": 3000,
+    "modalidade": "Híbrido"
+  },
+  {
+    "id": 6,
+    "tipo": "frontend",
+    "empresa": "Saúde+ Digital",
+    "cargo": "Front-End Júnior",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git", "Testes"],
+    "salario": 4000,
+    "modalidade": "Remoto",
+    "stack": "JavaScript puro",
+    "senioridade": "Júnior"
+  }
+]
