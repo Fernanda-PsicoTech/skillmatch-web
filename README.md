@@ -49,3 +49,19 @@ skillmatch-web/
 │       └── index.style.css
 ├── index.html
 └── README.md
+
+---
+
+## 🔗 Links do Projeto
+
+- **Deploy (Aplicação no ar):** [SkillMatch Web no GitHub Pages](https://fernanda-psicotech.github.io/skillmatch-web/)
+- **Quadro Kanban no Trello:** [SkillMatch Web - Gestão de Desenvolvimento](https://trello.com/b/0aQpu0pq/skillmatch-web-gestão-de-desenvolvimento)
+- **Vídeo de Apresentação:** *(Link do Google Drive após a gravação)*
+
+---
+
+## 👩‍💻 Autora
+
+- **Nome:** Fernanda Marques Pacheco
+- **Trilha:** Desenvolvedor de Software Profissionalizante — Carreira Tech / SCTEC
+- **Módulo:** 01 — Front-End
